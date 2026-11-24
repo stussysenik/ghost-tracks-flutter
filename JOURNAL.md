@@ -23,3 +23,9 @@
 - Backend run path pinned to a local venv (`python3 -m venv .venv`, `pip install -r requirements.txt`, `uvicorn main:app --reload --port 8000`) because the machine's global starlette 1.6 breaks fastapi 0.128; verified with a fresh `backend/.venv` and a live `/health` probe.
 - `.gitignore` now excludes `.venv/` and `__pycache__/`; README notes `10.0.2.2` for Android emulator and the LAN IP for a physical device.
 - First commit of the fresh repository, after `./verify.sh` exit 0.
+
+## 2026-11-25 — surface commands
+
+- Added root `./dev` with three surfaces: `./dev web` (Chrome, port 8080), `./dev ios` (iOS simulator), `./dev all` (both, one Ctrl+C tears down both children). Extra args pass through to `flutter run`, so `--dart-define=GHOST_BACKEND_URL=...` works on any surface.
+- A root `Makefile` cannot own colon-named targets (`dev:web` → `*** multiple target patterns`), so the root manifest is an executable script with subcommands; README's run table lists all three plus `./verify.sh`.
+- `bash -n dev` clean and `./dev bogus` exits 2 with usage; no app was launched in this change.

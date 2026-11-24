@@ -44,22 +44,35 @@ flowchart LR
 
 ## Run
 
-One-time setup, from the repo root:
+All commands run from `/Users/s3nik/Desktop/ghost-tracks-flutter` (the repo root).
+
+| Command | Surfaces |
+| --- | --- |
+| `./dev web` | Chrome only — http://localhost:8080 |
+| `./dev ios` | iOS simulator only |
+| `./dev all` (or bare `./dev`) | both at once; Ctrl+C stops both |
+| `./verify.sh` | analyzer + Flutter tests + backend tests + parity |
+
+Arguments after the surface name pass straight through to `flutter run`, for
+example `./dev web --dart-define=GHOST_BACKEND_URL=http://localhost:8000`.
+
+One-time setup:
 
 ```bash
 flutter pub get
-flutter emulators --launch apple_ios_simulator   # or: Medium_Phone_API_35
+flutter emulators --launch apple_ios_simulator   # skip when an iOS simulator is already booted
 ```
 
-Demo mode — no backend, no secrets, no account:
+`./dev ios` and `./dev all` need that simulator; `./dev web` needs no setup.
+The equivalent raw Flutter commands are:
 
 ```bash
-flutter run -d ios                              # android: -d android
+flutter run -d chrome --web-port 8080
+flutter run -d ios
 ```
 
-The `-d` flag matters: with more than one device connected, bare `flutter run`
-will not pick one for you. `flutter devices` lists the exact ids if you prefer
-`-d <device-id>`.
+The `-d` flag matters: with more than one device attached, bare `flutter run`
+will not pick one for you. `flutter devices` lists exact device ids.
 
 Reference backend — optional, for the decoupled HTTP path:
 
@@ -74,10 +87,11 @@ uvicorn main:app --reload --port 8000            # GET /health -> {"status":"ok"
 In a second terminal, from the repo root:
 
 ```bash
-flutter run -d ios --dart-define=GHOST_BACKEND_URL=http://localhost:8000
+./dev web --dart-define=GHOST_BACKEND_URL=http://localhost:8000
+./dev ios --dart-define=GHOST_BACKEND_URL=http://localhost:8000
 ```
 
-`localhost` is the iOS simulator. For the Android emulator use
+`localhost` works for Chrome and the iOS simulator. For the Android emulator use
 `http://10.0.2.2:8000`; for a physical device use the Mac's LAN IP. With
 `GHOST_BACKEND_URL` unset the client uses its own local engine, so the backend
 is never required to run the app.

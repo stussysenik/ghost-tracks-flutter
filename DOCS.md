@@ -39,6 +39,7 @@ flowchart LR
 - [x] Docs (README, DESIGN, journal, board) + `verify.sh`
 - [x] `flutter analyze` + `flutter test` green
 - [x] 2026-11-25 — README run commands made exact (`-d`, venv, emulator ids) and each path executed
+- [x] 2026-11-25 — root `./dev` manifest: `web`, `ios`, `all`; README run table synced
 
 ## Review
 

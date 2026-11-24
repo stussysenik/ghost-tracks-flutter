@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Root command set. One surface: `./dev web` or `./dev ios`.
+# All surfaces: `./dev` or `./dev all`. Ctrl+C stops every child.
+# Extra args pass through, e.g. --dart-define=GHOST_BACKEND_URL=http://localhost:8000
+set -euo pipefail
+cd "$(dirname "$0")"
+
+surface="${1:-all}"
+shift || true
+
+case "$surface" in
+  web)
+    exec flutter run -d chrome --web-port 8080 "$@"
+    ;;
+  ios)
+    exec flutter run -d ios "$@"
+    ;;
+  all)
+    pids=()
+    cleanup() {
+      trap - INT TERM EXIT
+      for pid in "${pids[@]}"; do
+        kill -INT "$pid" 2>/dev/null || true
+      done
+      wait 2>/dev/null || true
+    }
+    trap cleanup INT TERM EXIT
+    flutter run -d chrome --web-port 8080 "$@" &
+    pids+=("$!")
+    flutter run -d ios "$@" &
+    pids+=("$!")
+    wait
+    ;;
+  *)
+    echo "usage: ./dev [web|ios|all] [flutter run flags...]" >&2
+    exit 2
+    ;;
+esac
