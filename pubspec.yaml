@@ -1,0 +1,32 @@
+name: ghost_tracks
+description: "Discover hidden shapes in city streets — a local-first Strava-art route planner."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.7.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
+  http: ^1.6.0
+  shared_preferences: ^2.5.6
+  uuid: ^4.6.0
+  geolocator: ^14.1.2
+  share_plus: ^13.3.1
+  path_provider: ^2.1.6
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
