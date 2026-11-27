@@ -29,3 +29,4 @@
 - Added root `./dev` with three surfaces: `./dev web` (Chrome, port 8080), `./dev ios` (iOS simulator), `./dev all` (both, one Ctrl+C tears down both children). Extra args pass through to `flutter run`, so `--dart-define=GHOST_BACKEND_URL=...` works on any surface.
 - A root `Makefile` cannot own colon-named targets (`dev:web` → `*** multiple target patterns`), so the root manifest is an executable script with subcommands; README's run table lists all three plus `./verify.sh`.
 - `bash -n dev` clean and `./dev bogus` exits 2 with usage; no app was launched in this change.
+2026-11-27 — desktop sync: local work pushed to remote; tip verified against remote ref
